@@ -172,13 +172,16 @@ public final class LeafletMap extends Component implements MapModifyStateFunctio
     }
 
     /**
-     * Please, make sure to set the Crs before adding the Map to Vaadin Hierarchy.
-     * @param customSimpleCrs A new Crs
+     * Sets the given {@link CustomSimpleCrs} to the {@link MapOptions} and invokes the function {@code setCustomCrs} on
+     * the client side.
+     * <p>Can be invoked after the leaflet map was added to the page.</p>
+     * @param customSimpleCrs new crs to set in the options of the map.
      */
     public void setCustomCrs(CustomSimpleCrs customSimpleCrs) {
         MapOptions mapOptions = getModel().getMapOptions();
         mapOptions.setCustomSimpleCrs(customSimpleCrs);
         setMapOptions(mapOptions);
+        executeJs("setCustomCrs", customSimpleCrs);
     }
 
     private LeafletModel getModel() {

@@ -192,6 +192,13 @@ class LeafletMap extends ThemableMixin(PolymerElement) {
   }
 
   /**
+   * Sets the given {@code simpleCustomCrs} to the {@code map.options.crs}.
+   */
+  setCustomCrs(simpleCustomCrs) {
+    this.map.options.crs = this.leafletConverter.addSimpleCustomCrs(simpleCustomCrs);
+  }
+
+  /**
    * this will call a specific function operation.functionName invoking it on the layer  operation.layerId
    */
   callLeafletFunction(operation) {
@@ -204,9 +211,11 @@ class LeafletMap extends ThemableMixin(PolymerElement) {
       this.leafletConverter.convert(arg, this)
     );
     // console.log("LeafletMap - callLeafletFunction() - leafletArgs", leafletArgs);
-
     if ((operation.functionName === "addLayer")) {
       this.tryToAddGeomanListeners(leafletArgs[0]);
+    }
+    if (operation.functionName === "setCustomCrs") {
+      this.setCustomCrs(leafletArgs[0]);
     }
     let leafletFn = target[operation.functionName];
     // console.log("LeafletMap - callLeafletFunction() - leafletFn", leafletFn);
