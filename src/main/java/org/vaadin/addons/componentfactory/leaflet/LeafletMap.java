@@ -147,6 +147,8 @@ public final class LeafletMap extends Component implements MapModifyStateFunctio
             TileLoadStartEvent.class, TooltipCloseEvent.class, TooltipOpenEvent.class,
             UnloadEvent.class, ViewResetEvent.class, ZoomAnimEvent.class, ZoomEndEvent.class,
             ZoomEvent.class, ZoomLevelsChangeEvent.class, ZoomStartEvent.class,
+            // DWG layer events:
+            DwgLoadingStartEvent.class, DwgLoadingEndEvent.class, DwgErrorEvent.class,
             // Geoman events:
             ClientLayerAddEvent.class, ClientLayerRemoveEvent.class, ClientLayerUpdateEvent.class,
             ClientLayerDragEndEvent.class, ClientLayerUpdateInMapEvent.class,

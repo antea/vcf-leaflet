@@ -79,6 +79,17 @@
 			<id>vaadin-snapshots</id>
 			<url>https://oss.sonatype.org/content/repositories/vaadin-snapshots/</url>
 		</repository>
+		<repository>
+			<id>artifactregistry</id>
+			<name>Antea Maven Repository in GCP</name>
+			<url>artifactregistry://europe-west12-maven.pkg.dev/bbox-394507/maven-repo</url>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+		</repository>
 	</repositories>
 
 	<pluginRepositories>
@@ -132,6 +143,11 @@
 			<artifactId>jakarta.servlet-api</artifactId>
 			<version>6.0.0</version>
 			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>tech.antea</groupId>
+			<artifactId>oda-dwg-wasm</artifactId>
+			<version>27.3_0</version>
 		</dependency>
 
 
@@ -213,6 +229,13 @@
 					<supportedPackagings>
 						<supportedPackaging>jar</supportedPackaging>
 					</supportedPackagings>
+					<!-- Also serve the static resources of this library (e.g. the DWG engine in
+						META-INF/resources/vcf-dwg/engine), as a host web application would do from its classpath. -->
+					<webApp>
+						<resourceBases>
+							<resourceBase>${project.build.outputDirectory}/META-INF/resources</resourceBase>
+						</resourceBases>
+					</webApp>
 				</configuration>
 			</plugin>
 
@@ -417,7 +440,7 @@
 						<version>3.1.0</version>
 						<executions>
 							<execution>
-								<!-- Since the view class is defined in test, after compilation copy 
+								<!-- Since the view class is defined in test, after compilation copy
 									it to the runtime classpath to ensure it gets visited by vaadin-maven-plugin -->
 								<id>copy-test-to-classes</id>
 								<phase>process-test-classes</phase>
