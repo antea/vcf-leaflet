@@ -16,6 +16,7 @@ This component is based on [leaflet4vaadin](https://github.com/Gubancs/leaflet4v
 - map controls (zoom, layers, scale)
 - map state functions
 - tile layers
+- dwg layers
 - GeoJSON support
 - support for Leaflet plugins: 
 	- [Leaflet.heat](https://github.com/Leaflet/Leaflet.heat)
@@ -68,6 +69,25 @@ LeafletMap leafletMap = new LeafletMap(options );
 leafletMap.setBaseUrl("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");
 add(leafletMap);
 ```
+
+## DWG layer
+
+This layer renders a DWG file on the map using the engine provided by the `oda-dwg-wasm` dependency, running in a Web Worker.
+It is added to a `LeafletMap` like any other layer, and Leaflet keeps handling pan and zoom.
+
+### Example
+
+- Refer to the [DwgLayerExample.java](src/test/java/org/vaadin/addons/componentfactory/leaflet/demo/view/map/DwgLayerExample.java).
+
+### Requirements
+- The browser needs `OffscreenCanvas` support (see [OffscreenCanvas Support]("https://caniuse.com/offscreencanvas")).
+
+### Details
+- The browser downloads the DWG directly from a given URL, so that server must allow CORS requests from your application.
+- The background of the drawing is `Color.BLACK` by default.
+- The file [dwg-font-mapping.js](src/main/resources/META-INF/resources/frontend/dwg/dwg-font-mapping.js) contains the mapping for the fonts, which can be used to replace fonts with those that are available.
+- The default font is [AnteaDefault.shx](src/main/resources/META-INF/resources/vcf-dwg/engine/fonts/antea/AnteaDefault.shx), which is used every time the correct font can't be found.
+- The drawing coordinates are used as map coordinates and are extracted from the DWG file.
 
 See more examples on [vcf-leaflet-demo](https://github.com/vaadin-component-factory/vcf-leaflet/tree/master/src/test/java/org/vaadin/addons/componentfactory/leaflet/demo/view).
 
